@@ -45,6 +45,7 @@
       margin: 0;
       background: var(--paper);
       color: var(--ink);
+      font-size: 11px;
       -webkit-font-smoothing: antialiased;
       text-rendering: geometricPrecision;
     }
@@ -105,7 +106,7 @@
       color: var(--ink);
       border-radius: 0;
       padding: 4px 0;
-      font-size: clamp(1.1rem, 5.6vw, 1.6rem);
+      font-size: 12px;
       font-family: "Playfair Display", Georgia, serif;
       font-weight: 700;
       letter-spacing: 0;
@@ -124,15 +125,15 @@
     .app {
       width: min(1180px, calc(100% - 32px));
       margin: 0 auto;
-      padding: max(18px, env(safe-area-inset-top)) 0 max(26px, env(safe-area-inset-bottom));
+      padding: max(6px, env(safe-area-inset-top)) 0 max(18px, env(safe-area-inset-bottom));
     }
 
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
-      padding: 8px 0 30px;
+      gap: 10px;
+      padding: 2px 0 8px;
     }
 
     .brand {
@@ -143,9 +144,9 @@
     }
 
     .mark {
-      width: 46px;
-      height: 46px;
-      flex: 0 0 46px;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
       display: grid;
       place-items: center;
       border: 1px solid rgba(26, 26, 26, 0.18);
@@ -165,7 +166,7 @@
     .brand strong {
       display: block;
       font-family: "Playfair Display", Georgia, serif;
-      font-size: 1.15rem;
+      font-size: 12px;
       line-height: 1;
       margin-top: 3px;
     }
@@ -191,8 +192,8 @@
       max-width: 620px;
       margin: 10px 0 0;
       font-family: "Playfair Display", Georgia, serif;
-      font-size: clamp(2rem, 7vw, 4rem);
-      line-height: 0.98;
+      font-size: 12px;
+      line-height: 1.2;
       letter-spacing: 0;
     }
 
@@ -237,7 +238,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 18px 0 12px;
+      padding: 6px 0 8px;
     }
 
     .summary {
@@ -245,7 +246,7 @@
       flex-wrap: wrap;
       gap: 18px;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 11px;
       line-height: 1.5;
     }
 
@@ -256,7 +257,7 @@
 
     .portfolio {
       display: grid;
-      gap: 14px;
+      gap: 8px;
     }
 
     .stock {
@@ -299,8 +300,8 @@
     .symbol h2 {
       margin: 0;
       font-family: "Playfair Display", Georgia, serif;
-      font-size: clamp(1.75rem, 7vw, 3.1rem);
-      line-height: 0.96;
+      font-size: 16px;
+      line-height: 1.1;
       letter-spacing: 0;
       overflow-wrap: anywhere;
     }
@@ -309,7 +310,7 @@
       display: block;
       margin-top: 8px;
       color: var(--muted);
-      font-size: 0.78rem;
+      font-size: 10px;
       line-height: 1.35;
     }
 
@@ -320,8 +321,8 @@
 
     .decline strong {
       font-family: "Playfair Display", Georgia, serif;
-      font-size: clamp(1.55rem, 6.5vw, 2.55rem);
-      line-height: 0.94;
+      font-size: 15px;
+      line-height: 1.1;
       letter-spacing: 0;
     }
 
@@ -342,7 +343,7 @@
       display: block;
       margin-top: 6px;
       color: var(--ink);
-      font-size: 0.88rem;
+      font-size: 11px;
       font-weight: 650;
       line-height: 1.2;
       overflow-wrap: anywhere;
@@ -369,7 +370,7 @@
       margin-top: 10px;
       color: var(--ink);
       font-family: "Playfair Display", Georgia, serif;
-      font-size: clamp(1.5rem, 6.5vw, 2.6rem);
+      font-size: 12px;
       line-height: 0.95;
       letter-spacing: 0;
     }
@@ -411,9 +412,37 @@
     }
 
     .mark svg {
-      width: 27px;
-      height: 27px;
+      width: 21px;
+      height: 21px;
       color: var(--ink);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin: 0 0 8px;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(235, 229, 222, 0.45);
+    }
+
+    .tab-btn {
+      min-height: 34px;
+      border-color: transparent;
+      border-radius: 999px;
+      padding: 0 10px;
+      font-size: 11px;
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .tab-panel.hidden {
+      display: none;
     }
 
     .sr-only {
@@ -460,18 +489,18 @@
 
       .topbar {
         align-items: flex-start;
-        padding-bottom: 18px;
+        padding-bottom: 6px;
       }
 
       .mark {
-        width: 38px;
-        height: 38px;
-        flex-basis: 38px;
+        width: 30px;
+        height: 30px;
+        flex-basis: 30px;
       }
 
       .mark svg {
-        width: 23px;
-        height: 23px;
+        width: 19px;
+        height: 19px;
       }
 
       .brand strong {
@@ -494,12 +523,13 @@
       .toolbar {
         align-items: flex-start;
         flex-direction: column;
+        gap: 8px;
       }
 
       button {
         min-height: 38px;
         padding: 0 12px;
-        font-size: 0.86rem;
+        font-size: 11px;
       }
 
       button.icon {
@@ -517,7 +547,7 @@
       }
 
       h1 {
-        font-size: clamp(1.85rem, 8.4vw, 2.55rem);
+        font-size: 12px;
       }
 
       .form-row {
@@ -539,11 +569,11 @@
       }
 
       .symbol h2 {
-        font-size: clamp(1.65rem, 8vw, 2.2rem);
+        font-size: 16px;
       }
 
       .decline strong {
-        font-size: clamp(1.45rem, 7.2vw, 2.05rem);
+        font-size: 15px;
       }
 
       .metric {
@@ -551,17 +581,17 @@
       }
 
       .metric-value {
-        font-size: 0.82rem;
+        font-size: 10.5px;
       }
 
       .brand small, .overline, .metric-label, .status, .empty-label {
-        font-size: 0.62rem;
+        font-size: 10px;
         letter-spacing: 0.22em;
       }
 
       .summary {
         gap: 12px;
-        font-size: 0.8rem;
+        font-size: 10.5px;
       }
     }
   </style>
@@ -620,12 +650,12 @@
       </nav>
     </header>
 
-    <section class="hero" aria-labelledby="pageTitle">
-      <div>
-        <p class="overline">Drawdown ledger</p>
-        <h1 id="pageTitle">The quiet price of waiting.</h1>
-      </div>
+    <nav class="tabs" aria-label="App sections">
+      <button class="tab-btn active" type="button" data-tab="list" aria-controls="listPanel">Stocks</button>
+      <button class="tab-btn" type="button" data-tab="add" aria-controls="addPanel">Add</button>
+    </nav>
 
+    <section id="addPanel" class="tab-panel hidden">
       <section class="panel" aria-label="Add a stock">
         <form id="addForm" class="add-form">
           <label for="symbolInput" class="overline">Symbol</label>
@@ -643,30 +673,32 @@
       </section>
     </section>
 
-    <section class="toolbar" aria-label="Portfolio summary">
-      <div class="summary">
-        <span><b id="countText">0</b> symbols</span>
-        <span><b id="updatedText">Never</b> updated</span>
-        <span><b id="versionText"></b></span>
-      </div>
-      <button id="clearBtn" title="Clear all stocks">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-          <path d="M3 6h18"/>
-          <path d="M8 6V4h8v2"/>
-          <path d="M6 6l1 15h10l1-15"/>
-          <path d="M10 11v6M14 11v6"/>
-        </svg>
-        Clear
-      </button>
-    </section>
+    <section id="listPanel" class="tab-panel">
+      <section class="toolbar" aria-label="Portfolio summary">
+        <div class="summary">
+          <span><b id="countText">0</b> symbols</span>
+          <span><b id="updatedText">Never</b> updated</span>
+          <span><b id="versionText"></b></span>
+        </div>
+        <button id="clearBtn" title="Clear all stocks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M3 6h18"/>
+            <path d="M8 6V4h8v2"/>
+            <path d="M6 6l1 15h10l1-15"/>
+            <path d="M10 11v6M14 11v6"/>
+          </svg>
+          Clear
+        </button>
+      </section>
 
-    <section id="portfolio" class="portfolio" aria-live="polite"></section>
+      <section id="portfolio" class="portfolio" aria-live="polite"></section>
 
-    <section id="emptyState" class="empty">
-      <div>
-        <span class="empty-label">No symbols yet</span>
-        <strong>Add your first position.</strong>
-      </div>
+      <section id="emptyState" class="empty">
+        <div>
+          <span class="empty-label">No symbols yet</span>
+          <strong>Add your first position.</strong>
+        </div>
+      </section>
     </section>
   </main>
 
@@ -678,6 +710,7 @@
     const CACHE_KEY = "atelierStocks.quoteCache.v1";
     const LAST_UPDATED_KEY = "atelierStocks.lastUpdated.v1";
     const HIGH_WINDOW_DAYS = 92;
+    const JINA_PREFIX = "https://r.jina.ai/http://r.jina.ai/http://";
     const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#F9F8F6"/><circle cx="96" cy="96" r="74" fill="none" stroke="#1A1A1A" stroke-width="5"/><path d="M48 112c25-9 32-37 54-48 22-12 43 0 56 13" fill="none" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round"/><path d="M139 47c13 3 23 13 30 29-13-4-27-2-39 7" fill="none" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M49 113c-12 3-22 2-31-5 9-12 22-18 40-19" fill="none" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M63 111c10 15 27 23 50 19 20-4 34-18 40-37" fill="none" stroke="#D4AF37" stroke-width="7" stroke-linecap="round"/><path d="M77 129l-12 25M125 122l16 25" fill="none" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round"/></svg>`;
     const iconUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(iconSvg)}`;
     const manifest = {
@@ -703,6 +736,8 @@
       form: document.querySelector("#addForm"),
       input: document.querySelector("#symbolInput"),
       addBtn: document.querySelector("#addBtn"),
+      tabButtons: document.querySelectorAll("[data-tab]"),
+      panels: document.querySelectorAll(".tab-panel"),
       refreshBtn: document.querySelector("#refreshBtn"),
       exportBtn: document.querySelector("#exportBtn"),
       importBtn: document.querySelector("#importBtn"),
@@ -734,6 +769,7 @@
 
       el.version.textContent = `v${APP_VERSION}`;
       bindEvents();
+      setTab(state.symbols.length ? "list" : "add");
       render();
       if (state.symbols.length) refreshAll();
     }
@@ -751,6 +787,7 @@
         state.symbols.push(symbol);
         saveSymbols();
         el.input.value = "";
+        setTab("list");
         render();
         try {
           await refreshOne(symbol, { announce: true });
@@ -765,6 +802,23 @@
       el.fileInput.addEventListener("change", importList);
       el.updateBtn.addEventListener("click", checkForUpdate);
       el.clearBtn.addEventListener("click", clearList);
+      el.tabButtons.forEach((button) => {
+        button.addEventListener("click", () => setTab(button.dataset.tab));
+      });
+    }
+
+    function setTab(tab) {
+      el.tabButtons.forEach((button) => {
+        const isActive = button.dataset.tab === tab;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-selected", String(isActive));
+      });
+      el.panels.forEach((panel) => {
+        panel.classList.toggle("hidden", panel.id !== `${tab}Panel`);
+      });
+      if (tab === "add") {
+        window.setTimeout(() => el.input.focus(), 80);
+      }
     }
 
     async function refreshAll() {
@@ -798,6 +852,65 @@
     }
 
     async function getStockSnapshot(symbol) {
+      try {
+        return await getNasdaqSnapshot(symbol);
+      } catch {
+        return await getYahooSnapshot(symbol);
+      }
+    }
+
+    async function getNasdaqSnapshot(symbol) {
+      const today = new Date();
+      const from = new Date(today);
+      from.setFullYear(from.getFullYear() - 1);
+      const encodedSymbol = encodeURIComponent(symbol.replace(".", "-"));
+      const infoUrl = `https://api.nasdaq.com/api/quote/${encodedSymbol}/info?assetclass=stocks`;
+      const summaryUrl = `https://api.nasdaq.com/api/quote/${encodedSymbol}/summary?assetclass=stocks`;
+      const historyUrl = `https://api.nasdaq.com/api/quote/${encodedSymbol}/historical?assetclass=stocks&fromdate=${formatDateForApi(from)}&todate=${formatDateForApi(today)}&limit=9999`;
+      const [infoJson, summaryJson, historyJson] = await Promise.all([
+        fetchJinaJson(infoUrl),
+        fetchJinaJson(summaryUrl).catch(() => null),
+        fetchJinaJson(historyUrl)
+      ]);
+
+      const info = infoJson?.data || {};
+      const rows = historyJson?.data?.tradesTable?.rows || [];
+      const series = rows.map((row) => ({
+        time: dateToUnix(row.date),
+        close: parseMarketNumber(row.close),
+        high: parseMarketNumber(row.high),
+        low: parseMarketNumber(row.low)
+      })).filter((point) => Number.isFinite(point.close)).sort((a, b) => a.time - b.time);
+
+      if (!series.length) throw new Error(`No Nasdaq history for ${symbol}`);
+
+      const price = parseMarketNumber(info.primaryData?.lastSalePrice) ?? last(series).close;
+      const range = parseRange(
+        info.keyStats?.fiftyTwoWeekHighLow?.value ||
+        summaryJson?.data?.summaryData?.FiftTwoWeekHighLow?.value
+      );
+      const recentCutoff = Math.floor(Date.now() / 1000) - HIGH_WINDOW_DAYS * 24 * 60 * 60;
+      const recent = series.filter((point) => point.time >= recentCutoff);
+      const recentHigh = maxNumber(recent.map((point) => point.high ?? point.close)) ?? price;
+      const googleExchange = exchangeForGoogle(info.exchange);
+      const googleText = await fetchJinaText(`https://www.google.com/finance/quote/${encodeURIComponent(symbol)}:${googleExchange}`).catch(() => "");
+
+      return {
+        symbol: info.symbol || symbol,
+        name: info.companyName || "",
+        currency: "USD",
+        price,
+        declinePct: recentHigh > 0 ? ((recentHigh - price) / recentHigh) * 100 : 0,
+        recentHigh,
+        ma50: movingAverage(series.map((point) => point.close), 50),
+        ma200: movingAverage(series.map((point) => point.close), 200),
+        pe: parseMetricAfterLabel(googleText, "P/E ratio"),
+        high52: range?.high ?? maxNumber(series.map((point) => point.high ?? point.close)),
+        low52: range?.low ?? minNumber(series.map((point) => point.low ?? point.close))
+      };
+    }
+
+    async function getYahooSnapshot(symbol) {
       const chartUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=1y&interval=1d&includePrePost=false&events=div%7Csplit`;
       const quoteUrl = `https://query1.finance.yahoo.com/v7/finance/quote?symbols=${encodeURIComponent(symbol)}`;
       const [chartJson, quoteJson] = await Promise.all([
@@ -842,6 +955,21 @@
         high52,
         low52
       };
+    }
+
+    async function fetchJinaJson(url) {
+      const text = await fetchJinaText(url);
+      const markdown = text.split("Markdown Content:").pop().trim();
+      const start = markdown.indexOf("{");
+      const end = markdown.lastIndexOf("}");
+      if (start === -1 || end === -1 || end <= start) throw new Error("No JSON in reader response");
+      return JSON.parse(markdown.slice(start, end + 1));
+    }
+
+    async function fetchJinaText(url) {
+      const response = await fetchWithTimeout(`${JINA_PREFIX}${url}`, { cache: "no-store" }, 12000);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.text();
     }
 
     async function fetchJson(url) {
@@ -1073,6 +1201,43 @@
     function numberOrNull(value) {
       const number = Number(value);
       return Number.isFinite(number) ? number : null;
+    }
+
+    function parseMarketNumber(value) {
+      if (value == null) return null;
+      const text = String(value).replace(/[$,%\s,]/g, "");
+      const multiplier = /T/i.test(String(value)) ? 1e12 : /B/i.test(String(value)) ? 1e9 : /M/i.test(String(value)) ? 1e6 : 1;
+      const number = Number(text.replace(/[TBM]/ig, ""));
+      return Number.isFinite(number) ? number * multiplier : null;
+    }
+
+    function parseRange(value) {
+      const numbers = String(value || "").match(/\$?[\d,.]+/g)?.map(parseMarketNumber).filter(Number.isFinite);
+      if (!numbers || numbers.length < 2) return null;
+      return { low: Math.min(numbers[0], numbers[1]), high: Math.max(numbers[0], numbers[1]) };
+    }
+
+    function parseMetricAfterLabel(text, label) {
+      const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const match = String(text || "").match(new RegExp(`${escaped}\\s+([-$0-9.,]+)`, "i"));
+      return match ? parseMarketNumber(match[1]) : null;
+    }
+
+    function dateToUnix(value) {
+      const date = new Date(value);
+      return Number.isNaN(date.getTime()) ? 0 : Math.floor(date.getTime() / 1000);
+    }
+
+    function formatDateForApi(date) {
+      return date.toISOString().slice(0, 10);
+    }
+
+    function exchangeForGoogle(exchange) {
+      const value = String(exchange || "").toUpperCase();
+      if (value.includes("NYSE")) return "NYSE";
+      if (value.includes("AMEX")) return "NYSEAMERICAN";
+      if (value.includes("NASDAQ")) return "NASDAQ";
+      return "NASDAQ";
     }
 
     function last(values) {
