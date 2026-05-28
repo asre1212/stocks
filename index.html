@@ -767,6 +767,7 @@
     const STORAGE_KEY = "atelierStocks.watchlist.v1";
     const CACHE_KEY = "atelierStocks.quoteCache.v1";
     const LAST_UPDATED_KEY = "atelierStocks.lastUpdated.v1";
+    const LAST_REFRESH_DAY_KEY = "atelierStocks.lastRefreshDay.v1";
     const HIGH_WINDOW_DAYS = 92;
     const JINA_PREFIX = "https://r.jina.ai/http://r.jina.ai/http://";
     const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#F9F8F6"/><circle cx="96" cy="96" r="74" fill="none" stroke="#1A1A1A" stroke-width="5"/><path d="M48 112c25-9 32-37 54-48 22-12 43 0 56 13" fill="none" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round"/><path d="M139 47c13 3 23 13 30 29-13-4-27-2-39 7" fill="none" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M49 113c-12 3-22 2-31-5 9-12 22-18 40-19" fill="none" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M63 111c10 15 27 23 50 19 20-4 34-18 40-37" fill="none" stroke="#D4AF37" stroke-width="7" stroke-linecap="round"/><path d="M77 129l-12 25M125 122l16 25" fill="none" stroke="#1A1A1A" stroke-width="7" stroke-linecap="round"/></svg>`;
@@ -829,7 +830,7 @@
       bindEvents();
       setTab(state.symbols.length ? "list" : "add");
       render();
-      if (state.symbols.length) refreshAll();
+      refreshOnOpen();
     }
 
     function bindEvents() {
@@ -854,7 +855,7 @@
         }
       });
 
-      el.refreshBtn.addEventListener("click", refreshAll);
+      el.refreshBtn.addEventListener("click", () => refreshAll({ daily: true }));
       el.exportBtn.addEventListener("click", exportList);
       el.importBtn.addEventListener("click", () => el.fileInput.click());
       el.fileInput.addEventListener("change", importList);
@@ -879,13 +880,35 @@
       }
     }
 
-    async function refreshAll() {
+    async function refreshOnOpen() {
+      if (!state.symbols.length) return;
+      const missing = state.symbols.filter((symbol) => !hasCompleteQuote(state.quotes[symbol]));
+      if (missing.length) {
+        await refreshSymbols(missing, { label: "Updating missing data.", daily: false });
+        return;
+      }
+      if (localStorage.getItem(LAST_REFRESH_DAY_KEY) !== todayKey()) {
+        await refreshAll({ daily: true });
+      } else {
+        setStatus("Showing today's saved data.");
+      }
+    }
+
+    async function refreshAll(options = {}) {
       if (!state.symbols.length || state.busy) return;
+      await refreshSymbols(state.symbols, { label: "Updating market data.", daily: Boolean(options.daily) });
+    }
+
+    async function refreshSymbols(symbols, options = {}) {
+      if (!symbols.length || state.busy) return;
       setBusy(true);
-      setStatus("Updating market data.");
-      const results = await Promise.allSettled(state.symbols.map((symbol) => refreshOne(symbol)));
+      setStatus(options.label || "Updating market data.");
+      const results = await Promise.allSettled(symbols.map((symbol) => refreshOne(symbol)));
       const failed = results.filter((result) => result.status === "rejected").length;
       localStorage.setItem(LAST_UPDATED_KEY, new Date().toISOString());
+      if (options.daily) {
+        localStorage.setItem(LAST_REFRESH_DAY_KEY, todayKey());
+      }
       saveCache();
       render();
       setBusy(false);
@@ -901,7 +924,9 @@
         if (options.announce) setStatus(`${symbol} added and updated.`);
         return quote;
       } catch (error) {
-        delete state.quotes[symbol];
+        if (!hasCompleteQuote(state.quotes[symbol])) {
+          delete state.quotes[symbol];
+        }
         saveCache();
         render();
         if (options.announce) setStatus(`Could not find ${symbol}.`);
@@ -1213,6 +1238,7 @@
       saveSymbols();
       saveCache();
       localStorage.removeItem(LAST_UPDATED_KEY);
+      localStorage.removeItem(LAST_REFRESH_DAY_KEY);
       render();
       setStatus("Watchlist cleared.");
     }
@@ -1269,6 +1295,26 @@
 
     function uniqueSymbols(values) {
       return [...new Set(values.map(cleanSymbol).filter(Boolean))];
+    }
+
+    function hasCompleteQuote(quote) {
+      return Boolean(
+        quote &&
+        Number.isFinite(quote.price) &&
+        Number.isFinite(quote.declinePct) &&
+        Number.isFinite(quote.ma50) &&
+        Number.isFinite(quote.ma200) &&
+        Number.isFinite(quote.high52) &&
+        Number.isFinite(quote.low52)
+      );
+    }
+
+    function todayKey() {
+      const date = new Date();
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, "0");
+      const day = String(date.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
     }
 
     function movingAverage(values, length) {
