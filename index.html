@@ -1094,24 +1094,55 @@
     async function checkForUpdate() {
       setStatus("Checking app version.");
       try {
-        const url = new URL(window.location.href);
-        url.searchParams.set("app_update_check", Date.now().toString());
-        const response = await fetch(url.toString(), { cache: "reload" });
+        const freshUrl = getFreshAppUrl();
+        const response = await fetch(freshUrl.toString(), {
+          cache: "no-store",
+          headers: { "Cache-Control": "no-cache" }
+        });
         const text = await response.text();
         const match = text.match(/const APP_VERSION = "([^"]+)"/);
         const remoteVersion = match?.[1];
-        if (remoteVersion && remoteVersion !== APP_VERSION) {
-          if ("caches" in window) {
-            const names = await caches.keys();
-            await Promise.all(names.map((name) => caches.delete(name)));
-          }
-          setStatus(`Installing v${remoteVersion}.`);
-          window.location.reload();
-        } else {
-          setStatus("You are on the latest version.");
-        }
+        await clearAppCaches();
+        setStatus(remoteVersion && remoteVersion !== APP_VERSION ? `Installing v${remoteVersion}.` : "Refreshing app.");
+        window.setTimeout(() => {
+          window.location.replace(freshUrl.toString());
+        }, 400);
       } catch {
-        setStatus("Update check unavailable.");
+        try {
+          await clearAppCaches();
+          const fallbackUrl = getFreshAppUrl();
+          setStatus("Refreshing app.");
+          window.setTimeout(() => {
+            window.location.replace(fallbackUrl.toString());
+          }, 400);
+        } catch {
+          setStatus("Update check unavailable.");
+        }
+      }
+    }
+
+    function getFreshAppUrl() {
+      const url = new URL(window.location.href);
+      url.hash = "";
+      if (url.protocol === "file:") {
+        url.searchParams.set("app_version", Date.now().toString());
+        return url;
+      }
+      if (url.pathname.endsWith("/")) {
+        url.pathname = `${url.pathname}index.html`;
+      }
+      url.searchParams.set("app_version", Date.now().toString());
+      return url;
+    }
+
+    async function clearAppCaches() {
+      if ("serviceWorker" in navigator) {
+        const registrations = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(registrations.map((registration) => registration.unregister()));
+      }
+      if ("caches" in window) {
+        const names = await caches.keys();
+        await Promise.all(names.map((name) => caches.delete(name)));
       }
     }
 
